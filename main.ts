@@ -48,9 +48,11 @@ try {
     buildDossier(out, caps),
   );
   // The local test run showed the dossier's size is the one thing worth knowing at a
-  // glance, so the success line reports it instead of only saying it was written.
+  // glance, so the success line reports it — plus the screenshot count, so a quick
+  // run shows the whole hand-in at once.
   const dossierBytes = lstatSync(dossierPath).size;
-  console.log(`The Lighthouse Keeper: dossier written (${dossierBytes.toLocaleString('en-US')} bytes) — the lamp is lit and the ship is saved.`);
+  const shotCount = readdirSync(join(out, 'screenshots')).filter((name) => !name.startsWith('.')).length;
+  console.log(`The Lighthouse Keeper: dossier written (${dossierBytes.toLocaleString('en-US')} bytes, ${shotCount} screenshots) — the lamp is lit and the ship is saved.`);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The
